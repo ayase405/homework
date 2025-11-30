@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>校园淘 - 你的校园二手市集</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div id="loginModal" class="modal-overlay">
+        <div class="modal-box">
+            <span class="close-btn" onclick="toggleLoginModal()">&times;</span>
+            <h3>👋 欢迎回到校园淘</h3>
+            <form class="login-form" onsubmit="handleLogin(event)">
+                <input type="text" placeholder="学号/手机号" required>
+                <input type="password" placeholder="密码" required>
+                <button type="submit" class="btn-primary full-width">登录</button>
+            </form>
+            <p class="modal-footer">还没有账号？<a href="#">立即注册</a></p>
+        </div>
+    </div>
+
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>🎓 校园淘</h1>
+            </div>
+            
+            <div class="header-search">
+                <input type="text" placeholder="搜搜看...">
+                <button><i class="fa fa-search"></i></button>
+            </div>
+
+            <div class="user-actions">
+                <button class="theme-toggle" onclick="toggleTheme()" title="切换夜间模式">
+                    <i class="fa fa-moon"></i>
+                </button>
+                <a href="publish.html" class="btn-primary"><i class="fa fa-plus"></i> 发布</a>
+                <a href="javascript:void(0)" class="btn-login" onclick="toggleLoginModal()">登录</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="banner">
+        <div class="banner-content">
+            <h2>让闲置流转，让价值延续</h2>
+            <div class="stats">
+                <span>📦 累计发布 <strong>1,204</strong> 件</span>
+                <span>🤝 成交 <strong>890</strong> 单</span>
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+        
+        <div class="filter-bar">
+            <button class="filter-btn active" onclick="filterProduct('all', this)">全部</button>
+            <button class="filter-btn" onclick="filterProduct('digital', this)">💻 数码电子</button>
+            <button class="filter-btn" onclick="filterProduct('book', this)">📚 书籍教材</button>
+            <button class="filter-btn" onclick="filterProduct('life', this)">🧴 生活用品</button>
+            <button class="filter-btn" onclick="filterProduct('sport', this)">🏀 运动器材</button>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+            
+            <div class="card" data-category="digital">
+                <div class="card-img">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200' viewBox='0 0 300 200'%3E%3Crect fill='%23e0e0e0' width='300' height='200'/%3E%3Ctext fill='%23666' x='50%25' y='50%25' dy='.3em' text-anchor='middle' font-size='20' font-family='sans-serif'%3EiPad Air 4%3C/text%3E%3C/svg%3E" alt="iPad">
+                    <span class="tag">95新</span>
+                    <div class="like-btn" onclick="toggleLike(this)"><i class="fa-regular fa-heart"></i></div>
+                </div>
+                <div class="card-body">
+                    <h4>iPad Air 4 (64G) 深空灰</h4>
+                    <div class="card-meta">
+                        <span class="price">¥2200</span>
+                        <span class="location">📍图书馆面交</span>
+                    </div>
+                    <div class="seller-info">
+                        <div class="avatar" style="background:#4a90e2">张</div>
+                        <span>计算机系张同学</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-category="book">
+                <div class="card-img">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200' viewBox='0 0 300 200'%3E%3Crect fill='%23f5e6ca' width='300' height='200'/%3E%3Ctext fill='%238d6e63' x='50%25' y='50%25' dy='.3em' text-anchor='middle' font-size='20' font-family='sans-serif'%3E高等数学%3C/text%3E%3C/svg%3E" alt="Book">
+                    <div class="like-btn" onclick="toggleLike(this)"><i class="fa-regular fa-heart"></i></div>
+                </div>
+                <div class="card-body">
+                    <h4>高等数学（第七版）上下册</h4>
+                    <div class="card-meta">
+                        <span class="price">¥15</span>
+                        <span class="location">📍一食堂</span>
+                    </div>
+                    <div class="seller-info">
+                        <div class="avatar" style="background:#e67e22">李</div>
+                        <span>土木系李同学</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-category="sport">
+                <div class="card-img">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200' viewBox='0 0 300 200'%3E%3Crect fill='%23b2dfdb' width='300' height='200'/%3E%3Ctext fill='%2300695c' x='50%25' y='50%25' dy='.3em' text-anchor='middle' font-size='20' font-family='sans-serif'%3E捷安特山地车%3C/text%3E%3C/svg%3E" alt="Bike">
+                    <span class="tag bg-red">急出</span>
+                    <div class="like-btn" onclick="toggleLike(this)"><i class="fa-regular fa-heart"></i></div>
+                </div>
+                <div class="card-body">
+                    <h4>捷安特山地车ATX777</h4>
+                    <div class="card-meta">
+                        <span class="price">¥500</span>
+                        <span class="location">📍南门车棚</span>
+                    </div>
+                    <div class="seller-info">
+                        <div class="avatar" style="background:#2ecc71">王</div>
+                        <span>体育系王同学</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-category="life">
+                <div class="card-img">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200' viewBox='0 0 300 200'%3E%3Crect fill='%23d1c4e9' width='300' height='200'/%3E%3Ctext fill='%23512da8' x='50%25' y='50%25' dy='.3em' text-anchor='middle' font-size='20' font-family='sans-serif'%3E小米台灯%3C/text%3E%3C/svg%3E" alt="Lamp">
+                    <div class="like-btn" onclick="toggleLike(this)"><i class="fa-regular fa-heart"></i></div>
+                </div>
+                <div class="card-body">
+                    <h4>小米台灯1S 智能版</h4>
+                    <div class="card-meta">
+                        <span class="price">¥80</span>
+                        <span class="location">📍女生宿舍5号楼</span>
+                    </div>
+                    <div class="seller-info">
+                        <div class="avatar" style="background:#9b59b6">陈</div>
+                        <span>外语系陈同学</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-category="digital">
+                <div class="card-img">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200' viewBox='0 0 300 200'%3E%3Crect fill='%2334495e' width='300' height='200'/%3E%3Ctext fill='%23fff' x='50%25' y='50%25' dy='.3em' text-anchor='middle' font-size='20' font-family='sans-serif'%3E机械键盘%3C/text%3E%3C/svg%3E" alt="Keyboard">
+                    <div class="like-btn" onclick="toggleLike(this)"><i class="fa-regular fa-heart"></i></div>
+                </div>
+                <div class="card-body">
+                    <h4>Keychron K2 机械键盘</h4>
+                    <div class="card-meta">
+                        <span class="price">¥350</span>
+                        <span class="location">📍二食堂</span>
+                    </div>
+                    <div class="seller-info">
+                        <div class="avatar" style="background:#34495e">赵</div>
+                        <span>软件学院赵同学</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" data-category="book">
+                <div class="card-img">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200' viewBox='0 0 300 200'%3E%3Crect fill='%23d7ccc8' width='300' height='200'/%3E%3Ctext fill='%235d4037' x='50%25' y='50%25' dy='.3em' text-anchor='middle' font-size='20' font-family='sans-serif'%3E雅思真题%3C/text%3E%3C/svg%3E" alt="IELTS">
+                    <span class="tag">免费送</span>
+                    <div class="like-btn" onclick="toggleLike(this)"><i class="fa-regular fa-heart"></i></div>
+                </div>
+                <div class="card-body">
+                    <h4>雅思真题 4-14 打包送</h4>
+                    <div class="card-meta">
+                        <span class="price">¥0</span>
+                        <span class="location">📍自习室</span>
+                    </div>
+                    <div class="seller-info">
+                        <div class="avatar" style="background:#e74c3c">周</div>
+                        <span>经管系周同学</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+    
+    <button id="backToTop" onclick="scrollToTop()"><i class="fa fa-arrow-up"></i></button>
+
+    <footer>
+        <p>&copy; 2023 校园淘 Campus Tao | 🚀 赋能绿色校园生活</p>
+    </footer>
+
+    <script>
+        // 1. 夜间模式切换
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            html.setAttribute('data-theme', newTheme);
+            
+            // 切换图标
+            const icon = document.querySelector('.theme-toggle i');
+            icon.className = newTheme === 'light' ? 'fa fa-moon' : 'fa fa-sun';
+        }
+
+        // 2. 登录模态框逻辑
+        function toggleLoginModal() {
+            const modal = document.getElementById('loginModal');
+            modal.style.display = (modal.style.display === 'flex') ? 'none' : 'flex';
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            alert("✅ 登录成功！欢迎回来。");
+            toggleLoginModal();
+        }
+
+        // 3. 商品筛选逻辑 (核心功能)
+        function filterProduct(category, btnElement) {
+            // 切换按钮激活状态
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+
+            // 筛选商品
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                const cardCategory = card.getAttribute('data-category');
+                if (category === 'all' || cardCategory === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // 4. 爱心点赞逻辑
+        function toggleLike(btn) {
+            const icon = btn.querySelector('i');
+            if (icon.classList.contains('fa-regular')) {
+                icon.classList.remove('fa-regular');
+                icon.classList.add('fa-solid'); // 实心
+                icon.style.color = '#e74c3c'; // 红色
+                btn.style.transform = 'scale(1.2)';
+                setTimeout(() => btn.style.transform = 'scale(1)', 200);
+            } else {
+                icon.classList.remove('fa-solid');
+                icon.classList.add('fa-regular'); // 空心
+                icon.style.color = '#fff'; // 恢复白色 (或深色下的颜色)
+            }
+        }
+
+        // 5. 回到顶部
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // 监听滚动显示回到顶部按钮
+        window.onscroll = function() {
+            const btn = document.getElementById('backToTop');
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                btn.classList.add('show');
+            } else {
+                btn.classList.remove('show');
+            }
+        };
+    </script>
+</body>
+</html>

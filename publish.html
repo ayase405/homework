@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>发布闲置 - 校园淘</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>🎓 校园淘</h1>
+            </div>
+            <div class="user-actions">
+                <button class="theme-toggle" onclick="toggleTheme()"><i class="fa fa-moon"></i></button>
+                <a href="index.html" class="btn-primary" style="background:transparent; border:1px solid currentColor; color: inherit;">返回首页</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="form-container">
+            <div class="form-header">
+                <h2>📝 发布宝贝</h2>
+                <p>三步极速发布，让闲置变现</p>
+            </div>
+            
+            <form id="publishForm">
+                <div class="form-group">
+                    <label>标题 <span class="required">*</span></label>
+                    <input type="text" id="title" placeholder="品牌型号，都是关键信息" required>
+                </div>
+
+                <div class="form-group">
+                    <label>描述</label>
+                    <textarea rows="5" placeholder="描述一下宝贝的入手渠道、新旧程度..."></textarea>
+                </div>
+
+                <div class="form-group-row">
+                    <div class="half">
+                        <label>价格 <span class="required">*</span></label>
+                        <div class="input-with-icon">
+                            <span>¥</span>
+                            <input type="number" id="price" placeholder="0.00" required>
+                        </div>
+                    </div>
+                    <div class="half">
+                        <label>分类</label>
+                        <select>
+                            <option>数码产品</option>
+                            <option>书籍资料</option>
+                            <option>生活用品</option>
+                            <option>运动器材</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>上传实拍图</label>
+                    <div class="file-upload">
+                        <input type="file" id="fileInput" multiple>
+                        <label for="fileInput" id="fileLabel">
+                            <i class="fa fa-camera"></i>
+                            <span>点击添加图片</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">立即发布</button>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 校园淘 Campus Tao</p>
+    </footer>
+
+    <script>
+        // 夜间模式逻辑复用
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            html.setAttribute('data-theme', newTheme);
+            document.querySelector('.theme-toggle i').className = newTheme === 'light' ? 'fa fa-moon' : 'fa fa-sun';
+        }
+
+        // 文件上传交互
+        document.getElementById('fileInput').addEventListener('change', function(e) {
+            if(this.files.length) {
+                document.getElementById('fileLabel').innerHTML = `<i class="fa fa-check"></i> 已选 ${this.files.length} 张图: ${this.files[0].name}...`;
+                document.getElementById('fileLabel').style.borderColor = '#4a90e2';
+                document.getElementById('fileLabel').style.color = '#4a90e2';
+            }
+        });
+
+        // 提交逻辑
+        document.getElementById('publishForm').addEventListener('submit', function(e){
+            e.preventDefault();
+            alert("✅ 发布成功！");
+            window.location.href = "index.html";
+        });
+    </script>
+</body>
+</html>
